@@ -1,0 +1,1010 @@
+{
+  "ALB": {
+    "code": "ALB",
+    "name": "Albania",
+    "flag_code": "al",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ALG": {
+    "code": "ALG",
+    "name": "Algeria",
+    "flag_code": "dz",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ANG": {
+    "code": "ANG",
+    "name": "Angola",
+    "flag_code": "ao",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ARG": {
+    "code": "ARG",
+    "name": "Argentina",
+    "flag_code": "ar",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ARM": {
+    "code": "ARM",
+    "name": "Armenia",
+    "flag_code": "am",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "AUS": {
+    "code": "AUS",
+    "name": "Australia",
+    "flag_code": "au",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "AUT": {
+    "code": "AUT",
+    "name": "Austria",
+    "flag_code": "at",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BAN": {
+    "code": "BAN",
+    "name": "Bangladesh",
+    "flag_code": "bd",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BDI": {
+    "code": "BDI",
+    "name": "Burundi",
+    "flag_code": "bi",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BEL": {
+    "code": "BEL",
+    "name": "Belgium",
+    "flag_code": "be",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BEN": {
+    "code": "BEN",
+    "name": "Benin",
+    "flag_code": "bj",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BFA": {
+    "code": "BFA",
+    "name": "Burkina Faso",
+    "flag_code": "bf",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BIH": {
+    "code": "BIH",
+    "name": "Bosnia and Herzegovina",
+    "flag_code": "ba",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BRA": {
+    "code": "BRA",
+    "name": "Brazil",
+    "flag_code": "br",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BRB": {
+    "code": "BRB",
+    "name": "Barbados",
+    "flag_code": "bb",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "BUL": {
+    "code": "BUL",
+    "name": "Bulgaria",
+    "flag_code": "bg",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CAN": {
+    "code": "CAN",
+    "name": "Canada",
+    "flag_code": "ca",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CGO": {
+    "code": "CGO",
+    "name": "Republic of the Congo",
+    "flag_code": "cg",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CHI": {
+    "code": "CHI",
+    "name": "Chile",
+    "flag_code": "cl",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CIV": {
+    "code": "CIV",
+    "name": "Ivory Coast",
+    "flag_code": "ci",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CMR": {
+    "code": "CMR",
+    "name": "Cameroon",
+    "flag_code": "cm",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "COD": {
+    "code": "COD",
+    "name": "DR Congo",
+    "flag_code": "cd",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "COL": {
+    "code": "COL",
+    "name": "Colombia",
+    "flag_code": "co",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "COM": {
+    "code": "COM",
+    "name": "Comoros",
+    "flag_code": "km",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CPV": {
+    "code": "CPV",
+    "name": "Cape Verde",
+    "flag_code": "cv",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CRC": {
+    "code": "CRC",
+    "name": "Costa Rica",
+    "flag_code": "cr",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CRO": {
+    "code": "CRO",
+    "name": "Croatia",
+    "flag_code": "hr",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CTA": {
+    "code": "CTA",
+    "name": "Central African Republic",
+    "flag_code": "cf",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CYP": {
+    "code": "CYP",
+    "name": "Cyprus",
+    "flag_code": "cy",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "CZE": {
+    "code": "CZE",
+    "name": "Czechia",
+    "flag_code": "cz",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "DEN": {
+    "code": "DEN",
+    "name": "Denmark",
+    "flag_code": "dk",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "DOM": {
+    "code": "DOM",
+    "name": "Dominican Republic",
+    "flag_code": "do",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ECU": {
+    "code": "ECU",
+    "name": "Ecuador",
+    "flag_code": "ec",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "EGY": {
+    "code": "EGY",
+    "name": "Egypt",
+    "flag_code": "eg",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ENG": {
+    "code": "ENG",
+    "name": "England",
+    "flag_code": "gb-eng",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "EQG": {
+    "code": "EQG",
+    "name": "Equatorial Guinea",
+    "flag_code": "gq",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ESP": {
+    "code": "ESP",
+    "name": "Spain",
+    "flag_code": "es",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "EST": {
+    "code": "EST",
+    "name": "Estonia",
+    "flag_code": "ee",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "FIN": {
+    "code": "FIN",
+    "name": "Finland",
+    "flag_code": "fi",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "FRA": {
+    "code": "FRA",
+    "name": "France",
+    "flag_code": "fr",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "FRO": {
+    "code": "FRO",
+    "name": "Faroe Islands",
+    "flag_code": "fo",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GAB": {
+    "code": "GAB",
+    "name": "Gabon",
+    "flag_code": "ga",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GAM": {
+    "code": "GAM",
+    "name": "Gambia",
+    "flag_code": "gm",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GEO": {
+    "code": "GEO",
+    "name": "Georgia",
+    "flag_code": "ge",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GER": {
+    "code": "GER",
+    "name": "Germany",
+    "flag_code": "de",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GHA": {
+    "code": "GHA",
+    "name": "Ghana",
+    "flag_code": "gh",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GLP": {
+    "code": "GLP",
+    "name": "Guadeloupe",
+    "flag_code": "gp",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GNB": {
+    "code": "GNB",
+    "name": "Guinea-Bissau",
+    "flag_code": "gw",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GRE": {
+    "code": "GRE",
+    "name": "Greece",
+    "flag_code": "gr",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GUF": {
+    "code": "GUF",
+    "name": "French Guiana",
+    "flag_code": "gf",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "GUI": {
+    "code": "GUI",
+    "name": "Guinea",
+    "flag_code": "gn",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "HAI": {
+    "code": "HAI",
+    "name": "Haiti",
+    "flag_code": "ht",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "HON": {
+    "code": "HON",
+    "name": "Honduras",
+    "flag_code": "hn",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "HUN": {
+    "code": "HUN",
+    "name": "Hungary",
+    "flag_code": "hu",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "IDN": {
+    "code": "IDN",
+    "name": "Indonesia",
+    "flag_code": "id",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "IRL": {
+    "code": "IRL",
+    "name": "Ireland",
+    "flag_code": "ie",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "IRN": {
+    "code": "IRN",
+    "name": "Iran",
+    "flag_code": "ir",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "IRQ": {
+    "code": "IRQ",
+    "name": "Iraq",
+    "flag_code": "iq",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ISL": {
+    "code": "ISL",
+    "name": "Iceland",
+    "flag_code": "is",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ISR": {
+    "code": "ISR",
+    "name": "Israel",
+    "flag_code": "il",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ITA": {
+    "code": "ITA",
+    "name": "Italy",
+    "flag_code": "it",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "JAM": {
+    "code": "JAM",
+    "name": "Jamaica",
+    "flag_code": "jm",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "JOR": {
+    "code": "JOR",
+    "name": "Jordan",
+    "flag_code": "jo",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "JPN": {
+    "code": "JPN",
+    "name": "Japan",
+    "flag_code": "jp",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "KEN": {
+    "code": "KEN",
+    "name": "Kenya",
+    "flag_code": "ke",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "KOR": {
+    "code": "KOR",
+    "name": "South Korea",
+    "flag_code": "kr",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "KSA": {
+    "code": "KSA",
+    "name": "Saudi Arabia",
+    "flag_code": "sa",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "KVX": {
+    "code": "KVX",
+    "name": "Kosovo",
+    "flag_code": "xk",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "LBY": {
+    "code": "LBY",
+    "name": "Libya",
+    "flag_code": "ly",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "LTU": {
+    "code": "LTU",
+    "name": "Lithuania",
+    "flag_code": "lt",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "LUX": {
+    "code": "LUX",
+    "name": "Luxembourg",
+    "flag_code": "lu",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "LVA": {
+    "code": "LVA",
+    "name": "Latvia",
+    "flag_code": "lv",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MAD": {
+    "code": "MAD",
+    "name": "Madagascar",
+    "flag_code": "mg",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MAR": {
+    "code": "MAR",
+    "name": "Morocco",
+    "flag_code": "ma",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MAS": {
+    "code": "MAS",
+    "name": "Malaysia",
+    "flag_code": "my",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MDA": {
+    "code": "MDA",
+    "name": "Moldova",
+    "flag_code": "md",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MEX": {
+    "code": "MEX",
+    "name": "Mexico",
+    "flag_code": "mx",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MKD": {
+    "code": "MKD",
+    "name": "North Macedonia",
+    "flag_code": "mk",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MLI": {
+    "code": "MLI",
+    "name": "Mali",
+    "flag_code": "ml",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MLT": {
+    "code": "MLT",
+    "name": "Malta",
+    "flag_code": "mt",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MNE": {
+    "code": "MNE",
+    "name": "Montenegro",
+    "flag_code": "me",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MOZ": {
+    "code": "MOZ",
+    "name": "Mozambique",
+    "flag_code": "mz",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MSR": {
+    "code": "MSR",
+    "name": "Montserrat",
+    "flag_code": "ms",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MTN": {
+    "code": "MTN",
+    "name": "Mauritania",
+    "flag_code": "mr",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "MTQ": {
+    "code": "MTQ",
+    "name": "Martinique",
+    "flag_code": "mq",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "NCL": {
+    "code": "NCL",
+    "name": "New Caledonia",
+    "flag_code": "nc",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "NED": {
+    "code": "NED",
+    "name": "Netherlands",
+    "flag_code": "nl",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "NGA": {
+    "code": "NGA",
+    "name": "Nigeria",
+    "flag_code": "ng",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "NIG": {
+    "code": "NIG",
+    "name": "Niger",
+    "flag_code": "ne",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "NIR": {
+    "code": "NIR",
+    "name": "Northern Ireland",
+    "flag_code": "gb-nir",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "NOR": {
+    "code": "NOR",
+    "name": "Norway",
+    "flag_code": "no",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "NZL": {
+    "code": "NZL",
+    "name": "New Zealand",
+    "flag_code": "nz",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "PAN": {
+    "code": "PAN",
+    "name": "Panama",
+    "flag_code": "pa",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "PAR": {
+    "code": "PAR",
+    "name": "Paraguay",
+    "flag_code": "py",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "PER": {
+    "code": "PER",
+    "name": "Peru",
+    "flag_code": "pe",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "PHI": {
+    "code": "PHI",
+    "name": "Philippines",
+    "flag_code": "ph",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "POL": {
+    "code": "POL",
+    "name": "Poland",
+    "flag_code": "pl",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "POR": {
+    "code": "POR",
+    "name": "Portugal",
+    "flag_code": "pt",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "PUR": {
+    "code": "PUR",
+    "name": "Puerto Rico",
+    "flag_code": "pr",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ROU": {
+    "code": "ROU",
+    "name": "Romania",
+    "flag_code": "ro",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "RSA": {
+    "code": "RSA",
+    "name": "South Africa",
+    "flag_code": "za",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "RUS": {
+    "code": "RUS",
+    "name": "Russia",
+    "flag_code": "ru",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SCO": {
+    "code": "SCO",
+    "name": "Scotland",
+    "flag_code": "gb-sct",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SEN": {
+    "code": "SEN",
+    "name": "Senegal",
+    "flag_code": "sn",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SLE": {
+    "code": "SLE",
+    "name": "Sierra Leone",
+    "flag_code": "sl",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SRB": {
+    "code": "SRB",
+    "name": "Serbia",
+    "flag_code": "rs",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SUI": {
+    "code": "SUI",
+    "name": "Switzerland",
+    "flag_code": "ch",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SUR": {
+    "code": "SUR",
+    "name": "Suriname",
+    "flag_code": "sr",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SVK": {
+    "code": "SVK",
+    "name": "Slovakia",
+    "flag_code": "sk",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SVN": {
+    "code": "SVN",
+    "name": "Slovenia",
+    "flag_code": "si",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "SWE": {
+    "code": "SWE",
+    "name": "Sweden",
+    "flag_code": "se",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "TAN": {
+    "code": "TAN",
+    "name": "Tanzania",
+    "flag_code": "tz",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "THA": {
+    "code": "THA",
+    "name": "Thailand",
+    "flag_code": "th",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "TOG": {
+    "code": "TOG",
+    "name": "Togo",
+    "flag_code": "tg",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "TRI": {
+    "code": "TRI",
+    "name": "Trinidad and Tobago",
+    "flag_code": "tt",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "TUN": {
+    "code": "TUN",
+    "name": "Tunisia",
+    "flag_code": "tn",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "TUR": {
+    "code": "TUR",
+    "name": "Turkey",
+    "flag_code": "tr",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "UAE": {
+    "code": "UAE",
+    "name": "United Arab Emirates",
+    "flag_code": "ae",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "UKR": {
+    "code": "UKR",
+    "name": "Ukraine",
+    "flag_code": "ua",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "URU": {
+    "code": "URU",
+    "name": "Uruguay",
+    "flag_code": "uy",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "USA": {
+    "code": "USA",
+    "name": "United States",
+    "flag_code": "us",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "UZB": {
+    "code": "UZB",
+    "name": "Uzbekistan",
+    "flag_code": "uz",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "VEN": {
+    "code": "VEN",
+    "name": "Venezuela",
+    "flag_code": "ve",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "WAL": {
+    "code": "WAL",
+    "name": "Wales",
+    "flag_code": "gb-wls",
+    "is_subdivision": true,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ZAM": {
+    "code": "ZAM",
+    "name": "Zambia",
+    "flag_code": "zm",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  },
+  "ZIM": {
+    "code": "ZIM",
+    "name": "Zimbabwe",
+    "flag_code": "zw",
+    "is_subdivision": false,
+    "source": "flag-icons",
+    "license": "MIT"
+  }
+}

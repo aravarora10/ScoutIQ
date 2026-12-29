@@ -1,0 +1,3 @@
+# Optional offline image review only
+-r requirements.txt
+Pillow==13.0.0
