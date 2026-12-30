@@ -1,5 +1,6 @@
 from functools import lru_cache
 from compatibility import compatibility
+from names import matching_names
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler
@@ -345,22 +346,28 @@ def _deduplicate_players(frame):
 
 
 def resolve_reference_player(reference_name, reference_df):
-    """
-    Resolve a reference player name unambiguously using their latest available season.
-
-    Raises:
-        ReferencePlayerNotFoundError: If no eligible record matches the name.
-        AmbiguousReferencePlayerError: If the latest season contains multiple distinct
-            players sharing the same name.
-    """
-    normalized_name = reference_name.lower().strip()
-    matches = reference_df[
-        reference_df["player"].str.lower().str.strip() == normalized_name
-    ]
-
-    if matches.empty:
+    """Resolve identity across seasons before choosing the most recent record."""
+    names = matching_names(reference_name, reference_df["player"].dropna().unique())
+    if not names:
         raise ReferencePlayerNotFoundError(
-            f"Reference player '{reference_name}' was not found in the eligible dataset."
+            f"Reference player '{reference_name}' was not found. Try another spelling or part of the name. "
+            "Coverage requires 630+ minutes in 2024/25 or 2025/26 in the Premier League, "
+            "La Liga, Serie A, Bundesliga or Ligue 1."
+        )
+    if len(names) > 1:
+        options = ", ".join(names[:8])
+        more = f" and {len(names) - 8} more" if len(names) > 8 else ""
+        raise AmbiguousReferencePlayerError(
+            f"Multiple players match '{reference_name}'. Please use a full name. "
+            f"Suggestions: {options}{more}."
+        )
+    matches = reference_df[reference_df["player"].eq(names[0])]
+    if "born" in matches and matches["born"].nunique() > 1:
+        options = matches.drop_duplicates("born").dropna(subset=["born"])
+        labels = [f"{row.player} ({row.get('team', 'club unavailable')}, born {row.born})"
+                  for _, row in options.iterrows()]
+        raise AmbiguousReferencePlayerError(
+            f"Multiple players share this name. A name alone cannot distinguish them: {', '.join(labels)}."
         )
 
     if "season" in matches.columns:
@@ -904,11 +911,15 @@ def scout_players(
         candidates = candidates[candidates["season"] == target_season].copy()
 
     candidates = _deduplicate_players(candidates)
+    eligibility = None
+    if request.get("explicit_role"):
+        from compatibility import role_mask
+        eligibility = role_mask(candidates, role)
 
     if reference_name:
         candidates = candidates[
             candidates["player"].str.lower().str.strip()
-            != reference_name.lower().strip()
+            != resolved_reference["player"].lower().strip()
         ]
 
     if max_age is not None:
@@ -962,7 +973,7 @@ def scout_players(
                 break
 
         if not matched_col:
-            continue
+            raise ValueError(f"Cannot verify {stat_name} for these players.")
 
         series = pd.to_numeric(candidates[matched_col], errors="coerce")
 
@@ -974,6 +985,9 @@ def scout_players(
             candidates = candidates[series.notna() & (series <= float(max_val))]
 
     search_mode = resolve_search_mode(request)
+    before_role = len(candidates)
+    if eligibility is not None:
+        candidates = candidates.loc[eligibility.reindex(candidates.index)]
 
     result_columns = [
         "player",
@@ -995,7 +1009,13 @@ def scout_players(
         ])
 
     if candidates.empty:
-        return pd.DataFrame(columns=result_columns)
+        empty = pd.DataFrame(columns=result_columns)
+        if before_role:
+            label = role.replace('_', ' ')
+            empty.attrs['notice'] = (
+                f"{before_role} passed the other filters in the broad position group, "
+                f"but none had sufficient evidence for {label}. No requirements were relaxed.")
+        return empty
 
     # --------------------------------------------------------
     # CALCULATE QUALITY & ROLE SUITABILITY (FILTER-INVARIANT)
@@ -1092,6 +1112,8 @@ def scout_players(
         .head(number_of_players)
     )
 
+    if reference_name and reference_similarity.max() <= .5:
+        results.attrs['notice'] = "No eligible player scored above neutral (50/100) for style similarity."
     print("\nScoutIQ Rankings:")
     print(results.to_string(index=False))
 

@@ -253,6 +253,25 @@ ROLE_CONFIGS = {
             "tackles_won_p90": 0.8,
         },
     },
+    "deep_lying_playmaker": {
+        "position": "MF",
+        "style_features": {
+            "accurate_passes_p90": 1.4, "own_half_pass_share": 1.3,
+            "accurate_long_balls_p90": 1.2, "xg_buildup_share": 1.2,
+            "accurate_final_third_passes_p90": 1.0, "key_passes_p90": .8,
+            "ball_recoveries_p90": .9, "interceptions_p90": .7,
+        },
+        "quality_features": {
+            "ss_accuratePassesPercentage": 1.4, "ss_accurateLongBallsPercentage": 1.1,
+            "possession_lost_p90": .8, "dispossessed_p90": .8, "xa_p90": .7,
+        },
+        "suitability_features": {
+            "accurate_passes_p90": 1.4, "own_half_pass_share": 1.1,
+            "accurate_long_balls_p90": 1.1, "xg_buildup_share": 1.2,
+            "accurate_final_third_passes_p90": .9, "ball_recoveries_p90": .8,
+            "shots_p90": -.6,
+        },
+    },
     "creative_midfielder": {
         "position": "MF",
         "style_features": {

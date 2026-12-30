@@ -35,7 +35,7 @@ class ExplanationTests(unittest.TestCase):
 
     def test_de_bruyne_assists_ranking(self):
         data = self.search(role="creative_midfielder", search_mode="stylistic",
-                           player_reference="Kevin De Bruyne", statistical_filters={"min_assists": 8})
+                           max_age=27, player_reference="Kevin De Bruyne", statistical_filters={"min_assists": 8})
         self.assertEqual(data["explanation"]["filters"], {"ss_assists": {"min": 8}})
         self.assertEqual(data["explanation"]["pool_size"], 18)
         ref = api.resolve_reference_player("Kevin De Bruyne", api.all_seasons_df)

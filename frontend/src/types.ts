@@ -76,6 +76,7 @@ export interface ParsedRequest {
 }
 
 export interface ResolvedCriteria {
+  explicit_role?: boolean
   preferred_foot?: 'Left' | 'Right' | null
   role: string
   position: string
@@ -128,7 +129,7 @@ export interface RoleOption {
   id: string
   label: string
   position: string
-  max_age: number
+  max_age: number | null
   default_priorities: Record<string, number>
 }
 
@@ -136,6 +137,8 @@ export type ComponentKey = 'style_similarity' | 'quality_score' | 'role_fit' | '
 export type Component = { weight: number; value: number; points: number; imputed: boolean }
 export type Bounds = { min?: number; max?: number }
 export interface Explanation {
+  notice?: string | null
+  eligibility?: string | null
   includes_wide_midfielders?: boolean
   filters: Record<string, Bounds>
   highlights: string[]

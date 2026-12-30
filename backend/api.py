@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 # Ensure backend modules can be imported regardless of working directory
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from constraints import ConstraintError
 from parser import create_scout_request_from_text
 from explanations import EVIDENCE_FIELDS, explain
 from request import role_profiles, default_priorities
@@ -307,6 +308,8 @@ def scout(input_data: ScoutInput):
 
     try:
         request, parsed = create_scout_request_from_text(prompt_text)
+    except ConstraintError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(
             status_code=502,

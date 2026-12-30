@@ -36,7 +36,11 @@ class StableCalibrationTests(unittest.TestCase):
                     if mode != 'role_search':
                         req['player_reference'] = names[profile['position']]
                     req['trait_adjustments'] = {'passing_quality': .8, 'distribution': .5}
+                    broad = ranked(req)
+                    req['explicit_role'] = True
                     full = ranked(req)
+                    pd.testing.assert_frame_equal(full, broad.loc[full.index],
+                                                  check_exact=False, rtol=0, atol=1e-12)
                     for filters in [dict(age={'min': None, 'max': 24}),
                                     dict(statistical_filters={'min_minutes': 1600})]:
                         narrowed = ranked({**req, **filters})
@@ -47,6 +51,7 @@ class StableCalibrationTests(unittest.TestCase):
 
     def test_de_bruyne_assist_threshold(self):
         req = create_request('creative_midfielder')
+        req['age']['max'] = 27
         req.update(player_reference='Kevin De Bruyne', search_mode='stylistic')
         full = ranked(req)
         filtered = ranked({**req, 'statistical_filters': {'min_assists': 8}})

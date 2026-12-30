@@ -129,7 +129,7 @@ export default function App() {
   const foot = result?.resolved_criteria.preferred_foot
   const unsupported = result?.parsed_request.unsupported_requirements ?? []
   const chips = result ? [
-    formatSearchMode(result.search_mode), formatRoleLabel(activeRole),
+    formatSearchMode(result.search_mode), formatRoleLabel(activeRole) + (result.resolved_criteria.explicit_role ? ' · required' : ' · inferred'),
     age?.max != null && `Age ≤ ${age.max}`, age?.min != null && `Age ≥ ${age.min}`,
     foot && `${foot}-footed · FIFA`, ...statFilterBadges, ...traits,
     ...Object.entries(result.parsed_request.priority_adjustments ?? {})
@@ -171,7 +171,7 @@ export default function App() {
             </button>)}
           </div>
         </div>
-        <footer>5 European leagues <i /> 10 scouting roles <i /> 630+ minutes</footer>
+        <footer>5 European leagues <i /> 11 scouting roles <i /> 630+ minutes</footer>
       </main> : <main className="wrap">
         <dialog ref={editor} className="editor" aria-label="Edit search" onClick={e => {
           if (e.target === editor.current) editor.current.close()
@@ -192,7 +192,11 @@ export default function App() {
               <button onClick={() => editor.current?.showModal()}><SlidersHorizontal size={15}/> Edit request</button>
             </div>
             <aside className="criteria-note">
-              <span>Check the criteria above. Unlisted filters aren’t applied.</span>
+              <span>{season ? formatSeason(season) : 'Latest season'} · 630+ minutes. Unlisted filters aren’t applied.</span>
+              {result.parsed_request.age_preference && result.parsed_request.age_preference !== 'any' &&
+                <span> Age range interprets “{result.parsed_request.age_preference}”.</span>}
+              {result.resolved_criteria.explicit_role && <span> Role screened using position labels and statistical proxies.</span>}
+              {!!rankings.length && result.explanation?.notice && <strong role="status"> {result.explanation.notice}</strong>}
               {foot && <span> FIFA foot data is supplementary. Players with unknown preferred foot are excluded.</span>}
               {unsupported.length > 0 && <strong role="status"> Not applied · {unsupported.join(' · ')}</strong>}
             </aside>
@@ -201,7 +205,7 @@ export default function App() {
               detail={result.reference_player.id != null ? detailsById[result.reference_player.id] : undefined}
               onClick={() => setViewingReference(true)} />}
             {!rankings.length ? <div className="message"><h2>No players matched</h2>
-              Try loosening the age or statistical filters.</div> : <>
+              {result.explanation?.notice ?? 'No eligible player met all applied criteria. No filters were relaxed.'}</div> : <>
               <div className="toolbar">
                 <h1>Recommendations <sup>{rankings.length}</sup></h1>
                 <div className="toggle">

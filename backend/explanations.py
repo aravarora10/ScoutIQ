@@ -85,10 +85,9 @@ def explain(rankings, results, trace, request, parsed, reference, fields):
                 and spread[key] > 0)
 
     style = [key for key in config['style_features'] if available(key, reference)]
-    # Choose a distinctive reference statistic for the cards. This descriptive
-    # contrast is separate from the engine's full angular similarity.
+    # Keep unusual reference measures in detailed comparisons, off headline cards.
     style.sort(key=lambda k: abs(reference[k] - medians[k]) / spread[k], reverse=True)
-    highlights = list(dict.fromkeys(emphasis[:2] + style[:2]))
+    highlights = list(dict.fromkeys(emphasis[:2]))
     quality = config['quality_features']
     for item, idx in zip(rankings, results.index, strict=True):
         row = df.loc[idx]
@@ -123,7 +122,14 @@ def explain(rankings, results, trace, request, parsed, reference, fields):
             if len(ordered) > 1 and distances[ordered[-1]] >= 0.5:
                 evidence['difference'] = ordered[-1]
         item['evidence'] = evidence
-    return {'filters': required, 'highlights': highlights, 'emphasis': emphasis,
+    eligibility = None
+    if request.get('explicit_role'):
+        eligibility = {
+            'defensive_midfielder': 'Defensive midfield label, or central/uncertain position with at least three median-or-better measures across recoveries, tackles won, interceptions and own-half pass share.',
+            'deep_lying_playmaker': 'Central or defensive midfield evidence plus median-or-better passing volume or xG buildup share and own-half pass share or completed long balls. Uncertain positions need three of four. These are proxies for deeper distribution.',
+            'goalkeeper': 'Requires a goalkeeper position tag.',
+        }.get(request['role'], 'Requires compatible position evidence, or two supporting statistical proxies when labels are missing or contradictory.')
+    return {'eligibility': eligibility, 'notice': results.attrs.get('notice'), 'filters': required, 'highlights': highlights, 'emphasis': emphasis,
             'pool_size': len(next(iter(trace.values()))[1]) if trace else 0,
             'includes_wide_midfielders': request['role'] in WIDE_ROLES,
             'population_size': population_size, 'position': request['position']}

@@ -100,7 +100,7 @@ class TestRequestProcessing(unittest.TestCase):
         req = create_request("creative_midfielder")
         self.assertEqual(req["role"], "creative_midfielder")
         self.assertEqual(req["position"], "MF")
-        self.assertEqual(req["age"]["max"], 27)
+        self.assertIsNone(req["age"]["max"])
         self.assertIn("creation", req["priorities"])
 
     def test_apply_age_modifier(self):

@@ -29,6 +29,10 @@ export const ROLE_PRIMARY_STATS: Record<string, [StatDefinition, StatDefinition]
     { key: 'ball_recoveries_p90', label: 'Recoveries /90', format: 'per90' },
     { key: 'xg_chain_p90', label: 'xG Chain /90', format: 'per90' },
   ],
+  deep_lying_playmaker: [
+    { key: 'accurate_passes_p90', label: 'Passes completed /90', format: 'per90' },
+    { key: 'accurate_long_balls_p90', label: 'Long balls completed /90', format: 'per90' },
+  ],
   creative_midfielder: [
     { key: 'key_passes_p90', label: 'Key Passes /90', format: 'per90' },
     { key: 'xa_p90', label: 'xA /90', format: 'per90' },
@@ -107,6 +111,15 @@ export const ROLE_DETAIL_STATS: Record<string, StatDefinition[]> = {
     { key: 'ss_accuratePassesPercentage', label: 'Pass Accuracy', format: 'rawPct' },
     { key: 'np_xg_p90', label: 'np-xG /90', format: 'per90' },
     { key: 'xa_p90', label: 'xA /90', format: 'per90' },
+  ],
+  deep_lying_playmaker: [
+    { key: 'accurate_passes_p90', label: 'Passes completed /90', format: 'per90' },
+    { key: 'accurate_long_balls_p90', label: 'Long balls completed /90', format: 'per90' },
+    { key: 'ss_accuratePassesPercentage', label: 'Pass accuracy', format: 'rawPct' },
+    { key: 'own_half_pass_share', label: 'Own-half pass share', format: 'ratioPct' },
+    { key: 'accurate_final_third_passes_p90', label: 'Final-third passes completed /90', format: 'per90' },
+    { key: 'ball_recoveries_p90', label: 'Recoveries /90', format: 'per90' },
+    { key: 'key_passes_p90', label: 'Key passes /90', format: 'per90' },
   ],
   creative_midfielder: [
     { key: 'key_passes_p90', label: 'Key Passes /90', format: 'per90' },

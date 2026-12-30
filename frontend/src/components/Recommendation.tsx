@@ -76,12 +76,12 @@ function PositionNote({ adjustment, compact = false }: { adjustment?: PositionAd
   }
   return <div className="mt-3 text-xs leading-relaxed text-zinc-400">
     <p className="font-semibold text-zinc-200">{label} · {adjusted ? `${delta_points.toFixed(2)} pts` : 'no deduction'}</p>
-    {tier !== 'style_only' && <>
+    <>
       <p>FIFA best position · {best ? positionNames[best] : 'Unavailable'}<br />
         FIFA club position · {club ? positionNames[club] : 'Unavailable'}</p>
       <p>FIFA labels are supplementary evidence. They don’t verify tactical positioning.
-        {' '}The closest credible label counts. Missing or conflicting evidence stays neutral.</p>
-    </>}
+        {' '}The closest credible label counts. Missing or conflicting evidence stays neutral for scoring.</p>
+    </>
     {adjusted && <p className="mt-1 tabular-nums text-zinc-200">
       Base {base_points.toFixed(2)} × {factor.toFixed(2)} = {(base_points * factor).toFixed(2)} points.
       The contributions above include this adjustment.
@@ -108,7 +108,9 @@ export function RankingReason({ player, next, compact }: { compact?: boolean; pl
       trait_fit: part.value >= .75 ? 'Stands out for your preferred traits' : 'Fit for the requested traits',
     }
     return <div className="mt-3 text-xs leading-relaxed text-zinc-300">
-      {descriptions[lead]} <span className={components[lead][1]}>({score}/100)</span>
+      {descriptions[lead]} <span className={components[lead][1]}>({score}/100 · {part.points.toFixed(1)} pts)</span>
+      {lead !== 'style_similarity' && player.components?.style_similarity && player.components.style_similarity.value <= .5 &&
+        <p className="text-orange-300">Limited style overlap · {formatScore(player.components.style_similarity.value)}/100</p>}
       <PositionNote adjustment={player.position_adjustment} compact />
     </div>
   }
@@ -201,6 +203,7 @@ export function Breakdown({ player, context }: { player: RankedPlayer; context?:
     </details>}
     <p className="mt-2 text-xs leading-relaxed text-zinc-400">
       {context && `${context.pool_size} eligible players after filters. Percentiles use the full ${context.includes_wide_midfielders ? 'forward and wide midfielder' : positionLabel(context.position)} group of ${context.population_size} before request filters. `}
+      {context?.eligibility && context.eligibility + ' '}
       Points use unrounded scores. Missing components share their weight across available scores.
     </p>
   </section>

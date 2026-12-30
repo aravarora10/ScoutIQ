@@ -11,52 +11,54 @@ role_profiles = {
 
     "goalkeeper": {
         "position": "GK",
-        "max_age": 30,
+        "max_age": None,
     },
 
     "centre_back": {
         "position": "DF",
-        "max_age": 28,
+        "max_age": None,
     },
 
     "ball_playing_centre_back": {
         "position": "DF",
-        "max_age": 28,
+        "max_age": None,
     },
 
     "fullback": {
         "position": "DF",
-        "max_age": 27,
+        "max_age": None,
     },
 
     "defensive_midfielder": {
         "position": "MF",
-        "max_age": 25,
+        "max_age": None,
     },
 
     "box_to_box_midfielder": {
         "position": "MF",
-        "max_age": 27,
+        "max_age": None,
     },
+
+    "deep_lying_playmaker": {"position": "MF", "max_age": None},
 
     "creative_midfielder": {
         "position": "MF",
-        "max_age": 27,
+        "max_age": None,
     },
 
     "winger": {
         "position": "FW",
-        "max_age": 25,
+        "max_age": None,
     },
 
     "inside_forward": {
         "position": "FW",
-        "max_age": 26,
+        "max_age": None,
     },
 
     "striker": {
         "position": "FW",
-        "max_age": 28,
+        "max_age": None,
     },
 }
 
@@ -83,6 +85,11 @@ default_priorities = {
         "progression": 0.60,
         "creation": 0.40,
         "attacking": 0.20,
+    },
+
+    "deep_lying_playmaker": {
+        "passing": .95, "possession": .75, "progression": .55,
+        "creation": .35, "defending": .35, "attacking": .05,
     },
 
     "creative_midfielder": {

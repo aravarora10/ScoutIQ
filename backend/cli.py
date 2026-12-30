@@ -4,6 +4,7 @@ from pathlib import Path
 # Add backend to path if run from repo root
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from constraints import ConstraintError
 from parser import create_scout_request_from_text
 from scout import (
     scout_players,
@@ -17,7 +18,11 @@ def run_cli():
 
     print("\n🔎 Scouting...\n")
 
-    request, parsed = create_scout_request_from_text(user_input)
+    try:
+        request, parsed = create_scout_request_from_text(user_input)
+    except ConstraintError as exc:
+        print(exc)
+        return
     if parsed.unsupported_requirements:
         print("Not applied — " + ", ".join(parsed.unsupported_requirements))
     if parsed.preferred_foot:
@@ -30,6 +35,12 @@ def run_cli():
         )
     except (ReferencePlayerNotFoundError, AmbiguousReferencePlayerError) as exc:
         print(f"⚠️ {exc}\n")
+        return
+
+    if results.attrs.get("notice"):
+        print(results.attrs["notice"])
+    if results.empty:
+        print("No players matched. No filters were relaxed.")
         return
 
     display_columns = [

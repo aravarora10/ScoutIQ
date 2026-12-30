@@ -31,7 +31,7 @@ class TestScoutIQAPI(unittest.TestCase):
         resp = self.client.get("/roles")
         self.assertEqual(resp.status_code, 200)
         roles = resp.json()["roles"]
-        self.assertEqual(len(roles), 10)
+        self.assertEqual(len(roles), 11)
         first = roles[0]
         for key in ("id", "label", "position", "max_age", "default_priorities"):
             self.assertIn(key, first)

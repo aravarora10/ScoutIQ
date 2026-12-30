@@ -1,4 +1,4 @@
-from pathlib import Path
+from constraints import ground, named_role
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from functools import lru_cache
 import httpx
@@ -11,26 +11,17 @@ import os
 import re
 import json
 import time
-import pandas as pd
 from request import create_request, apply_parser_output
-from scout import scout_players
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = BASE_DIR / "data" / "player_seasons.csv"
+from scout import (ReferencePlayerNotFoundError, all_seasons_df,
+                   resolve_reference_player, scout_players)
 
 
 def find_player(player_name):
-    df = pd.read_csv(DATA_PATH)
-
-    matches = df[
-        df["player"].str.lower().str.strip()
-        == player_name.lower().strip()
-    ]
-
-    if matches.empty:
+    try:
+        return resolve_reference_player(player_name, all_seasons_df)
+    except ReferencePlayerNotFoundError:
         return None
 
-    return matches.sort_values("season", ascending=False).iloc[0]
 
 class PriorityAdjustments(BaseModel):
     goalkeeping: float = Field(default=0.0, ge=-0.20, le=0.20)
@@ -89,6 +80,7 @@ class ScoutRequest(BaseModel):
         "fullback",
         "defensive_midfielder",
         "box_to_box_midfielder",
+        "deep_lying_playmaker",
         "creative_midfielder",
         "winger",
         "inside_forward",
@@ -155,6 +147,7 @@ ALLOWED_ROLES = [
     "fullback",
     "defensive_midfielder",
     "box_to_box_midfielder",
+    "deep_lying_playmaker",
     "creative_midfielder",
     "winger",
     "inside_forward",
@@ -214,12 +207,12 @@ def _parse(user_input, model):
 Return only the best role and relevant fields. Omit defaults, nulls and zero
 adjustments. Never recommend players or invent stats, constraints or traits.
 Examples: Rodri replacement = defensive_midfielder, ball-playing defender =
-ball_playing_centre_back, creative #10 = creative_midfielder, fast wide player = winger.
+ball_playing_centre_back, deep-lying playmaker = deep_lying_playmaker, creative #10 = creative_midfielder, fast wide player = winger.
 Set preferred_foot only for an explicit Left or Right foot requirement, never
 from wing side or reference. Put every unsupported constraint verbatim in
 unsupported_requirements, including wing side, league, price or unavailable
 stat bounds. Still select the broad role. Do not approximate unsupported filters.
-Keep the named player as player_reference. Use stylistic for like/similar,
+Copy player_reference verbatim, including partial names. Never expand a surname. Use stylistic for like/similar,
 replacement for successors, role_search without a reference, auto if unclear.
 Use age_preference only for explicit words young/prime/experienced.
 Age bounds are inclusive integers. For "under N" subtract one from N:
@@ -252,7 +245,9 @@ def check_requirements(parsed, user_input):
     feet = re.findall(r"\b(left|right)\s*foot(?:ed|er)?\b", text)
     feet += re.findall(r"\b(?:preferred|stronger|dominant) foot\s*(?:is|:|=)?\s*(left|right)\b", text)
     warnings = list(parsed.unsupported_requirements)
-    if re.search(r"\b(?:not|except|avoid|exclude|excluding|no) (?:a )?(?:left|right) ?foot", text):
+    for league in re.findall(r'\b(?:premier league|la liga|ligue 1|bundesliga|serie a)\b', text):
+        warnings.append(f'League restriction ({league.title()})')
+    if re.search(r"\b(?:not|except|avoid|exclude|excluding|no|not filter by) (?:a )?(?:left|right) ?foot", text):
         parsed.preferred_foot = None
         warnings.append("Negated foot requirement")
     elif re.search(r"\b(?:two footed|both feet|ambidextrous|either foot|(?:left|right) (?:or|and) (?:left|right) foot)", text) or len(set(feet)) > 1:
@@ -262,14 +257,16 @@ def check_requirements(parsed, user_input):
         parsed.preferred_foot = feet[0].title()
         warnings = [w for w in warnings if re.sub(r"[-‐‑–—]", " ", w.lower()) not in
                     {feet[0] + " footed", feet[0] + " foot"}]
-    elif not re.search(r"\b(?:foot|feet|footer|footed)\b", text):
+    else:
+        if re.search(r"\b(?:foot|feet|footer|footed)\b", text):
+            warnings.append("Unclear preferred foot")
         parsed.preferred_foot = None
     wing = r"\b(?:left|right)(?: hand| sided)? (?:wing(?:er)?|flank|side|wide|midfield(?:er)?|inside forward)\b"
     if (re.search(wing, text) or re.search(r"\b(?:rw|lw|rm|lm|(?:out wide|wing|winger|play|plays) on the (?:left|right))\b", text)):
         warnings = [w for w in warnings if not re.fullmatch(wing, w.lower().replace("-", " "))]
         warnings.append("Wing side (left/right)")
     parsed.unsupported_requirements = list(dict.fromkeys(warnings))
-    return parsed
+    return ground(parsed, user_input)
 
 
 def create_scout_request_from_text(user_input):
@@ -283,6 +280,7 @@ def create_scout_request_from_text(user_input):
         parsed
     )
 
+    request["explicit_role"] = named_role(user_input) is not None
     return request, parsed
 
 
